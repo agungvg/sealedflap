@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SealedFlap — Privacy-Powered Fair Launches on Flap</title>
+<style>
+:root{--bg:#101418;--panel:#171d24;--line:#2a333f;--text:#eaecef;--muted:#9aa7b4;--bnb:#f0b90b;--ok:#2ebd85;--warn:#f0b90b;--bad:#f6465d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:10px 0}h2{font-size:20px;margin:30px 0 10px}
+.lede{color:var(--muted);max-width:62ch}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--bnb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card b{display:block;margin-bottom:6px}.muted{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+button{background:var(--bnb);color:#101418;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+input{width:90px;background:#0d1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+code{color:var(--bnb);word-break:break-all}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+footer{color:var(--muted);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><main>
+<span class="badge">BNB Privacy Hackathon · Flap track</span>
+<h1>SealedFlap</h1>
+<p class="lede">Privacy-powered fair token launches on Flap. Sealed-bid batch auction instead of a sniper race: bids stay hidden until close, everyone clears at one uniform price, per-wallet caps are enforced by mechanism — and the creator side discloses more, not less.</p>
+
+<div class="grid">
+<div class="card"><b>Private for participants</b><span class="muted">Bid amount + limit price are salted hash commitments during the window. Losing bid sizes never publish.</span></div>
+<div class="card"><b>Public for creators</b><span class="muted">Beneficiary, team wallets, vesting, tax split, dev buy — in a hashed disclosure manifest anyone can check.</span></div>
+<div class="card"><b>No keys, no launch</b><span class="muted">Dry-run <code>Portal.newTokenV6</code> plan only. A human reviews and signs in their own wallet.</span></div>
+</div>
+
+<h2>Try the clearing (simulated settlement, labeled)</h2>
+<p class="muted">Raise target (BNB) <input id="raise" type="number" value="3" step="0.5" min="0.5">
+Per-wallet cap % <input id="cap" type="number" value="40" step="5" min="1" max="100">
+<button id="run">Clear auction</button></p>
+<div class="card"><table><thead><tr><th>Bidder</th><th>Bid</th><th>Limit</th><th>Filled</th><th>Refund</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted" id="summary"></p></div>
+
+<h2>Fair-launch guardrails</h2>
+<div class="grid">
+<div class="card"><b class="bad">Blocks</b><span class="muted">Dev buy &gt;5% of raise · wallet cap &gt;5% · tax &gt;10%/side · tax split ≠100% · anonymous tax beneficiary</span></div>
+<div class="card"><b class="warn">Warns</b><span class="muted">Tax &gt;5% or asymmetric · vesting/LP lock &lt;6mo · anti-farmer &lt;1h · missing disclosure · no audit claimed</span></div>
+<div class="card"><b class="ok">Verifies live</b><span class="muted">Flap Portal <code>0xe2cE…9De0</code> + VaultPortal code presence on BSC, allowlisted RPC, chainId 56 checked.</span></div>
+</div>
+
+<footer>Honest limits: commit-reveal is not ZK; addresses are pseudonymous; settlement here is simulated; no token was launched and no funds moved. MIT · Agung Permana (Lyso)</footer>
+</main>
+<script>
+const bids=[["0xAaaa…0001",1.0,0.30],["0xBbbb…0002 (whale)",5.0,0.28],["0xCccc…0003",0.8,0.25],["0xDddd…0004",1.0,0.25],["0xEeee…0005",0.5,0.10]];
+function clear(){
+ const raise=+document.getElementById('raise').value, capPct=+document.getElementById('cap').value, cap=raise*capPct/100;
+ const sorted=[...bids].sort((a,b)=>b[2]-a[2]); let rem=raise, clearing=null; const filled=new Map();
+ for(const b of sorted){ if(rem<=0)break; const take=Math.min(b[1],cap,rem); if(take>0){filled.set(b[0],take);rem-=take;clearing=b[2];} }
+ if(clearing!==null&&rem<=0){ const marg=sorted.filter(b=>b[2]===clearing), above=sorted.filter(b=>b[2]>clearing);
+  const room=raise-above.reduce((s,b)=>s+(filled.get(b[0])||0),0), demand=marg.reduce((s,b)=>s+Math.min(b[1],cap),0);
+  if(demand>room) for(const b of marg) filled.set(b[0],Math.min(b[1],cap)*room/demand); }
+ document.getElementById('rows').innerHTML=bids.map(b=>{const f=filled.get(b[0])||0;
+  return `<tr><td>${b[0]}</td><td>${b[1]} BNB</td><td>${b[2]}</td><td>${f.toFixed(3)}</td><td>${(b[1]-f).toFixed(3)}</td><td>${f===0?'rejected':f<b[1]?'partial':'filled'}</td></tr>`}).join('');
+ document.getElementById('summary').textContent=`Clearing price: ${clearing??'—'} BNB per 1M tokens · filled ${[...filled.values()].reduce((a,b)=>a+b,0).toFixed(3)} / ${raise} BNB · speed bought nothing: batch order is irrelevant.`;
+}
+document.getElementById('run').onclick=clear; clear();
+</script></body></html>

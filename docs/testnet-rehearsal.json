@@ -1,0 +1,16 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "contract": "0x34ac55cd37cc89c23911e14402728abcef448d2a",
+  "deployer": "0xe371bb26c3623d78e196a2887a6c87fc5c2e188f",
+  "deployTx": "0x3e11aacbae582f6df67040da519a3929dc714c29b18f0bef62dd2c675e35cd65",
+  "commitTx": "0xc8659f3bd5e33e03588d2d9fdc2847819d775bfe52571d4aa87a5b23e0dd31e4",
+  "commitment": "0x80092ac7cffb33e92a0b3e73cbf101c67d63b7a4d18827bd750d9019cf8fcc31",
+  "revealTx": "0x9cb910f731df27193f6e685875787e98bc68ad5e77ef66c7bd6443d6bfa9e5c5",
+  "finalizeTx": "0x0fd56542f0d103102c54ae104512d7609d556c39b268fafd9e3047dec0a3f75d",
+  "withdrawTx": "0xdc2bfd9c0ef4ec03f11f60bbec5e64a1ec437eebf2002bdb3807fd6d491c114f",
+  "depositWei": 1000000000000000,
+  "limitPriceScaled1e18": 250000000000000000,
+  "note": "Rehearsal only: no token launched, deposit fully withdrawn. Mainnet settlement remains SIMULATED_SETTLEMENT_NOT_ONCHAIN.",
+  "explorer": "https://testnet.bscscan.com/address/0x34ac55cd37cc89c23911e14402728abcef448d2a"
+}

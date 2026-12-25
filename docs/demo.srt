@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:06,123
+Flap launches are a sniper race. Bots front-run the first blocks, and honest
+
+2
+00:00:06,123 --> 00:00:12,246
+bidders leak their size and intent in public. SealedFlap replaces the race with
+
+3
+00:00:12,246 --> 00:00:18,369
+a sealed-bid batch auction: participants stay private, creators disclose more, and speed buys
+
+4
+00:00:18,369 --> 00:00:18,840
+nothing.
+
+5
+00:00:18,840 --> 00:00:25,799
+First, live proof. The agent verifies Flap's Portal and Vault Portal contracts directly
+
+6
+00:00:25,799 --> 00:00:32,757
+on BNB Chain, chain fifty-six, through an allowlisted RPC. It is read-only: no
+
+7
+00:00:32,757 --> 00:00:36,504
+keys, no signing, no funds at risk.
+
+8
+00:00:36,504 --> 00:00:43,102
+Next, guardrails. A sample launch scores eighty-eight with its gaps named plainly: no
+
+9
+00:00:43,102 --> 00:00:49,699
+metadata CID yet, and no audit claimed. But a forty percent dev buy,
+
+10
+00:00:49,699 --> 00:00:56,297
+or a fifty percent wallet cap, is blocked outright. Anonymous tax beneficiaries are
+
+11
+00:00:56,297 --> 00:00:57,312
+blocked too.
+
+12
+00:00:57,312 --> 00:01:03,077
+Now the auction. During the window, bids exist only as salted hash commitments;
+
+13
+00:01:03,077 --> 00:01:08,842
+amounts and limit prices stay hidden, and losing sizes never publish. After reveal,
+
+14
+00:01:08,842 --> 00:01:14,606
+everyone clears at one uniform price, zero point two five B N B
+
+15
+00:01:14,606 --> 00:01:20,371
+per million. The whale bidding five is capped at one point two. Marginal
+
+16
+00:01:20,371 --> 00:01:26,136
+bids fill pro-rata, the low bid is rejected, and batch order is irrelevant.
+
+17
+00:01:26,136 --> 00:01:32,600
+This flow also ran for real on B S C testnet, chain ninety-seven:
+
+18
+00:01:32,600 --> 00:01:39,064
+deploy, commit, reveal, finalize, and withdraw, with the test deposit returned in full.
+
+19
+00:01:39,064 --> 00:01:45,528
+No token was launched. The transaction hashes are in the repository evidence file.
+
+20
+00:01:45,528 --> 00:01:52,118
+Honest scope: commit-reveal is not zero knowledge, and mainnet settlement in this build
+
+21
+00:01:52,118 --> 00:01:58,708
+is simulated and labeled as such. Eight of eight tests pass, covering tamper
+
+22
+00:01:58,708 --> 00:02:05,299
+rejection, caps, and order irrelevance. Next: the on-chain auction with reveal bonds and
+
+23
+00:02:05,299 --> 00:02:10,368
+a privacy rail. SealedFlap: private for participants, public for creators.

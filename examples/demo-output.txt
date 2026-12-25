@@ -1,0 +1,188 @@
+
+> sealedflap@0.1.0 demo
+> npm run build --silent && node dist/cli.js demo
+
+SealedFlap demo — privacy-powered fair launch on Flap (BNB Chain)
+No signing, no token launched, settlement simulated and labeled.
+
+1) Live Flap Portal check (read-only, allowlisted RPC):
+{
+  "rpc": "https://bsc-dataseed1.bnbchain.org",
+  "chainId": 56,
+  "blockNumber": 141322856,
+  "portalCodeBytes": 2882,
+  "vaultPortalCodeBytes": 2882,
+  "checkedAt": "2026-12-25T01:45:09.384Z"
+}
+
+2) Fair-launch preflight (sample config):
+{
+  "verdict": "warn",
+  "score": 88,
+  "findings": [
+    {
+      "level": "warn",
+      "rule": "metadata",
+      "detail": "No IPFS metadata CID yet — upload via Flap upload API before launch; indexer only reads what Flap pinned."
+    },
+    {
+      "level": "ok",
+      "rule": "dev-buy",
+      "detail": "Dev buy within 5% of raise target, disclosed in manifest."
+    },
+    {
+      "level": "ok",
+      "rule": "wallet-cap",
+      "detail": "Per-wallet cap 5% enforced at clearing, not by speed."
+    },
+    {
+      "level": "warn",
+      "rule": "disclosure",
+      "detail": "No audit/review claimed — say so plainly, do not imply one."
+    }
+  ]
+}
+
+3) Guardrail block example (dev buy 40% of raise, wallet cap 50%):
+[
+  {
+    "level": "block",
+    "rule": "dev-buy",
+    "detail": "Dev buy is 40.0% of raise target (>5% cap)."
+  },
+  {
+    "level": "block",
+    "rule": "wallet-cap",
+    "detail": "Per-wallet cap >5% lets one wallet dominate the batch."
+  }
+]
+
+4) Sealed-bid batch auction: commit (hashes only) -> reveal -> uniform clearing
+[
+  {
+    "bidder": "0xAaaa000000000000000000000000000000000001",
+    "commitment": "92542d28bf0967eccd3835a1a7a44bd767852c65394fe68a6e8b00f45449b10e",
+    "committedAt": 1798163109388
+  },
+  {
+    "bidder": "0xBbbb000000000000000000000000000000000002",
+    "commitment": "fe012c6b86745fea61296b5989f1f5ddd01114f753162f8a34f75218862cdd4a",
+    "committedAt": 1798163109388
+  },
+  {
+    "bidder": "0xCccc000000000000000000000000000000000003",
+    "commitment": "6e7fdb1d57553ed50edba1c2477dae0c2b81c1bed9494b9e46381a3fad3cd996",
+    "committedAt": 1798163109388
+  },
+  {
+    "bidder": "0xDddd000000000000000000000000000000000004",
+    "commitment": "dc936b43ddc11d75554a84f0fda308f608a24eb4b235088fafe07eab7ca51393",
+    "committedAt": 1798163109388
+  },
+  {
+    "bidder": "0xEeee000000000000000000000000000000000005",
+    "commitment": "9df452130e2fa373ebca6843019d026c0dc7e4d383c9a63f0584f9fa6ea833c0",
+    "committedAt": 1798163109388
+  }
+]
+{
+  "clearingPriceBnbPerM": 0.25,
+  "totalCommittedBnb": 8.3,
+  "totalFilledBnb": 3,
+  "allocations": [
+    {
+      "bidder": "0xAaaa000000000000000000000000000000000001",
+      "filledBnb": 1,
+      "refundBnb": 0,
+      "tokensM": 4,
+      "status": "filled"
+    },
+    {
+      "bidder": "0xBbbb000000000000000000000000000000000002",
+      "filledBnb": 1.2,
+      "refundBnb": 3.8,
+      "tokensM": 4.8,
+      "status": "partial"
+    },
+    {
+      "bidder": "0xCccc000000000000000000000000000000000003",
+      "filledBnb": 0.355556,
+      "refundBnb": 0.444444,
+      "tokensM": 1.422222,
+      "status": "partial"
+    },
+    {
+      "bidder": "0xDddd000000000000000000000000000000000004",
+      "filledBnb": 0.444444,
+      "refundBnb": 0.555556,
+      "tokensM": 1.777778,
+      "status": "partial"
+    },
+    {
+      "bidder": "0xEeee000000000000000000000000000000000005",
+      "filledBnb": 0,
+      "refundBnb": 0.5,
+      "tokensM": 0,
+      "status": "rejected"
+    }
+  ],
+  "settlement": "SIMULATED_SETTLEMENT_NOT_ONCHAIN"
+}
+
+5) Dry-run launch plan (human signs, we cannot):
+{
+  "dryRun": true,
+  "signing": "NONE — human reviews and signs in their own wallet; SealedFlap never holds keys",
+  "chain": {
+    "name": "BNB Chain",
+    "chainId": 56
+  },
+  "contract": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+  "entryPoint": "Portal.newTokenV6",
+  "vanitySuffixRequired": "7777 (tax token)",
+  "paramsDraft": {
+    "name": "SealedFlap Demo",
+    "symbol": "SEAL",
+    "meta": "TODO: upload metadata JSON via https://funcs.flap.sh/api/upload, paste CID",
+    "quoteToken": "0x0000000000000000000000000000000000000000 (native BNB)",
+    "tokenVersion": "TOKEN_TAXED_V3",
+    "buyTaxRateBps": 300,
+    "sellTaxRateBps": 300,
+    "taxSplitBps": {
+      "marketingBps": 4000,
+      "dividendBps": 3000,
+      "burnBps": 1000,
+      "lpBps": 2000
+    },
+    "beneficiary": "0x1111111111111111111111111111111111111111",
+    "devBuyBnb": 0.5,
+    "salt": "TODO: mine CREATE2 vanity salt for required suffix (docs.flap.sh salt-finding)"
+  },
+  "preflight": {
+    "verdict": "warn",
+    "score": 88,
+    "findings": [
+      {
+        "level": "warn",
+        "rule": "metadata",
+        "detail": "No IPFS metadata CID yet — upload via Flap upload API before launch; indexer only reads what Flap pinned."
+      },
+      {
+        "level": "ok",
+        "rule": "dev-buy",
+        "detail": "Dev buy within 5% of raise target, disclosed in manifest."
+      },
+      {
+        "level": "ok",
+        "rule": "wallet-cap",
+        "detail": "Per-wallet cap 5% enforced at clearing, not by speed."
+      },
+      {
+        "level": "warn",
+        "rule": "disclosure",
+        "detail": "No audit/review claimed — say so plainly, do not imply one."
+      }
+    ]
+  },
+  "launchAllowedByPolicy": true
+}

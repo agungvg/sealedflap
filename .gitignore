@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.key
+docs/demo.mp4
+contracts-out/
+cache/
+broadcast/
+__pycache__/
