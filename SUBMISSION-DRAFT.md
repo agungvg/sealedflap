@@ -1,7 +1,8 @@
 # SUBMISSION-DRAFT — SealedFlap (BNB Privacy Hackathon, Flap track)
 
-Status: DRAFT for Lyso review. Nothing published, deployed, posted, or
-submitted. Deadline 15 Jan 2027 23:59 UTC. Fill the 4 links at submit time.
+Status: DRAFT for Lyso review. Repo published and web deployed
+2026-12-25 (Lyso approved); X post, video upload, and submission NOT
+done yet. Deadline 15 Jan 2027 23:59 UTC.
 
 ## Project name
 
@@ -15,10 +16,10 @@ Sealed-bid batch auctions for fair Flap token launches on BNB Chain: bids stay h
 
 Character count: 249 / 300.
 
-## Links (placeholders — fill on publish)
+## Links
 
-1. Codebase: `<TODO: GitHub repo URL>`
-2. App website: `<TODO: deployed web URL>`
+1. Codebase: https://github.com/agungvg/sealedflap
+2. App website: https://sealedflap.vercel.app
 3. X post: `<TODO: X thread URL>`
 4. Video pitch: `<TODO: demo.mp4 public URL>`
 
@@ -87,6 +88,7 @@ The agent has no signer and cannot launch. It verifies Flap's Portal live on BSC
 ```
 Honest scope: commit-reveal is not ZK, reveals are public after close, mainnet settlement here is simulated + labeled. BSC testnet commit→reveal→finalize rehearsal is on-chain. No token launched.
 
-Repo: <TODO> · Demo: <TODO>
+Repo: https://github.com/agungvg/sealedflap
+Demo: https://sealedflap.vercel.app
 ```
-(224 chars)
+(276 chars)
